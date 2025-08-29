@@ -1,0 +1,212 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #e0f7fa, #80deea);
+  color: #333;
+  transition: background 0.5s ease, color 0.5s ease;
+  min-height: 100vh;
+}
+
+/* 🌙 Dark Mode */
+.dark-mode {
+  background: linear-gradient(135deg, #751bf2, #4418f1d9);
+  color: #f1f1f1;
+}
+
+.container {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: background 0.5s ease, color 0.5s ease;
+  text-align: center;
+}
+
+.dark-mode .container {
+  background: rgba(18, 2, 111, 0.3);
+  border: 1px solid rgba(24, 4, 244, 0.906);
+}
+
+.input-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #00796b;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+  background-color: #004d40;
+  box-shadow: 0 0 10px #004d40;
+}
+
+.hidden {
+  display: none;
+}
+
+#error-message {
+  color: red;
+  font-weight: bold;
+}
+
+.dark-mode #error-message {
+  color: #ff6b6b;
+}
+
+.toggle-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 999; /* ensure it stays on top */
+}
+
+.toggle-container button {
+  background: #333;
+  color: #fff;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+.dark-mode .toggle-container button {
+  background: #eee;
+  color: #000;
+}
+
+#weather-info,
+#error-message {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+#weather-info.show,
+#error-message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.container {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🌤️ Weather condition backgrounds */
+body.sunny {
+  background: linear-gradient(135deg, #fddb92, #d1fdff);
+}
+
+body.cloudy {
+  background: linear-gradient(135deg, #d7d2cc, #304352);
+}
+
+body.rainy {
+  background: linear-gradient(135deg, #89f7fe, #66a6ff);
+}
+
+body.snowy {
+  background: linear-gradient(135deg, #e0eafc, #cfdef3);
+}
+
+body.thunder {
+  background: linear-gradient(135deg, #373b44, #4286f4);
+}
+
+/* 🌈 Emoji Styling */
+#city-name {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+#temperature {
+  font-size: 20px;
+  margin: 5px 0;
+}
+
+#description {
+  font-size: 18px;
+  font-style: italic;
+}
+/* 🌙 Toggle Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #2196f3;
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+.slider.round {
+  border-radius: 34px;
+}
